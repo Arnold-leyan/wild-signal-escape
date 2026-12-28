@@ -1,0 +1,104 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>荒野逃生｜最後訊號</title>
+<style>
+*{box-sizing:border-box;touch-action:none;user-select:none}body{margin:0;background:radial-gradient(ellipse,#213f3b,#061817 80%);color:#fff6d9;display:grid;place-items:center;height:100dvh;font:16px system-ui,sans-serif}main{width:min(100vw,62.5dvh,530px);aspect-ratio:400/640;position:relative;container-type:inline-size;overflow:hidden;border-radius:4cqw;box-shadow:0 18px 90px #0008}canvas{width:100%;height:100%;display:block}button{border:none;cursor:pointer;font:bold 4cqw system-ui;color:#102c27;background:#ffcb67;padding:3cqw 6cqw;border-radius:8cqw;box-shadow:0 1cqw #a4602c}button:active{transform:translateY(2px)}#panel{position:absolute;inset:0;background:linear-gradient(#021d20aa,#05242755 42%,#061c1cfa 77%);display:flex;align-items:center;justify-content:flex-end;flex-direction:column;text-align:center;padding:0 4cqw 9cqw}#panel[hidden]{display:none}h1{font-size:11cqw;letter-spacing:1cqw;margin:1cqw 0;text-shadow:0 4px #122d29}b{color:#ffcf76;font:700 3.3cqw monospace;letter-spacing:.6cqw}p{font-size:3.9cqw;line-height:1.8;margin:3cqw 0 6cqw}small{font-size:3.2cqw;color:#b8d3c4;margin-top:5cqw}#go{width:68%}#dash,#pause{position:absolute;right:4%;bottom:3%;font-size:3.8cqw}#pause{top:2%;bottom:auto;padding:1.3cqw 3cqw;background:#31544d;color:white;box-shadow:none}#dash:disabled{background:#88a69d;box-shadow:none}
+</style>
+<main><canvas width="800" height="1280"></canvas><button id="pause" aria-label="暫停">Ⅱ</button><button id="dash">衝刺 ↗</button>
+<section id="panel"><b>WILD SIGNAL　/　最後訊號</b><h1 id="title">荒野逃生</h1><p id="info">黃昏前，穿越狼群出沒的松林。<br>靠近三座金色訊號塔，再回到中央 H 撤離。<br>只有 60 秒，衝刺能避開狼的攻擊。</p><button id="go">進入松林 →</button><small>拖曳移動 · 點按衝刺　／　WASD 或方向鍵 · 空白鍵</small></section></main>
+<script>
+const $=s=>document.querySelector(s),cv=$('canvas'),c=cv.getContext('2d'),panel=$('#panel'),go=$('#go'),dash=$('#dash'),keys=new Set(),tau=Math.PI*2;
+c.scale(2,2)
+let state='intro',p,towers,wolves,clock,hp,cd,inv,burst,stick,flash,msg,now=0,last=0,best=0
+try{best=+localStorage.wildSignalBest||0}catch{}
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),home={x:200,y:312},clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
+function reset(){
+ p={...home,dx:0,dy:-1};clock=60;hp=3;cd=inv=burst=flash=0;stick=null;keys.clear()
+ towers=[{x:57,y:127},{x:343,y:161},{x:105,y:505}]
+ wolves=[[310,433],[78,286],[230,108]].map(([x,y],i)=>({x,y,a:i*2,v:49+i*4}))
+}
+function show(s,h,txt,button){state=s;panel.hidden=false;$('#title').textContent=h;$('#info').innerText=txt;go.textContent=button;stick=null;keys.clear()}
+function pause(){if(state==='play')show('pause','暫停中','剩下 '+Math.ceil(clock)+' 秒　·　已啟動 '+count()+' / 3 座塔','繼續逃生')}
+go.onclick=()=>{if(state!=='pause')reset();state='play';panel.hidden=true;last=performance.now()}
+$('#pause').onclick=pause
+document.onvisibilitychange=()=>{if(document.hidden)pause()}
+window.onblur=pause
+function sprint(){if(state==='play'&&cd<=0){cd=2.5;burst=.23;inv=Math.max(inv,.4)}}
+dash.onpointerdown=sprint
+window.onkeydown=e=>{if(e.code==='Escape')pause();if(state!=='play')return;e.preventDefault();keys.add(e.code);if(e.code==='Space'&&!e.repeat)sprint()}
+window.onkeyup=e=>keys.delete(e.code)
+function point(e){let r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)*400/r.width,y:(e.clientY-r.top)*640/r.height}}
+cv.onpointerdown=e=>{if(!stick){cv.setPointerCapture(e.pointerId);stick={...point(e),id:e.pointerId,end:point(e)}}}
+cv.onpointermove=e=>{if(stick?.id===e.pointerId)stick.end=point(e)}
+cv.onlostpointercapture=cv.onpointercancel=cv.onpointerup=e=>{if(stick?.id===e.pointerId)stick=null}
+const count=()=>towers.filter(o=>o.on).length
+function update(dt){
+ clock-=dt;cd-=dt;inv-=dt;burst-=dt;flash-=dt
+ let held=(a,b)=>+(keys.has(a)||keys.has(b)),x=held('KeyD','ArrowRight')-held('KeyA','ArrowLeft'),y=held('KeyS','ArrowDown')-held('KeyW','ArrowUp')
+ if(stick){x=stick.end.x-stick.x;y=stick.end.y-stick.y;if(Math.hypot(x,y)<5)x=y=0}
+ let l=Math.hypot(x,y)
+ if(l){p.dx=x/l;p.dy=y/l}
+ let step=dt*(burst>0?370:l?123:0)
+ p.x=clamp(p.x+step*p.dx,14,386);p.y=clamp(p.y+step*p.dy,72,554)
+ for(let o of towers)if(!o.on&&dist(o,p)<26){o.on=true;if(count()===3)inv=2.2;flash=1.2;msg=count()===3?'護盾啟動！返回中央 H':'訊號已連線 +1'}
+ for(let w of wolves){
+ let r=dist(p,w)
+ w.a=Math.atan2(p.y-w.y,p.x-w.x)+(r>65?.52*Math.sin(clock*2+w.v):0)
+ let v=(w.v+count()*7)*(inv>0&&r<50?-1:1)
+ w.x=clamp(w.x+Math.cos(w.a)*v*dt,8,392);w.y=clamp(w.y+Math.sin(w.a)*v*dt,65,560)
+ if(r<20&&inv<=0){hp--;inv=1.55;flash=.95;msg='受傷了！快拉開距離'}
+ }
+ if(hp<=0||clock<=0)show('lost',hp<=0?'被狼群追上':'錯過救援','已啟動 '+count()+' / 3 座塔。試著把狼引到一側，\n再用衝刺穿過包圍。','重新挑戰')
+ else if(count()===3&&dist(p,home)<30){
+ let time=+(60-clock).toFixed(2);best=best?Math.min(best,time):time
+ try{localStorage.wildSignalBest=best}catch{}
+ show('won','成功撤離','逃生用時 '+time+' 秒　·　剩餘 '+hp+' 顆心\n個人最佳 '+best+' 秒','再快一點 →')
+ }
+}
+function rect(x,y,w,h,f){c.fillStyle=f;c.fillRect(x,y,w,h)}
+function oval(x,y,r,h,f){c.fillStyle=f;c.beginPath();c.ellipse(x,y,r,h,0,0,tau);c.fill()}
+function ring(x,y,r,f,w=2){c.strokeStyle=f;c.lineWidth=w;c.beginPath();c.arc(x,y,r,0,tau);c.stroke()}
+function tri(x,y,w,h,f){c.fillStyle=f;c.beginPath();c.moveTo(x,y);c.lineTo(x-w,y+h);c.lineTo(x+w,y+h);c.fill()}
+function text(s,x,y,n,f='#fff4d7'){c.textAlign='center';c.font='bold '+n+'px system-ui';c.fillStyle=f;c.fillText(s,x,y)}
+let seed=77;function rand(){seed=seed*16807%2147483647;return seed/2147483647}
+function tree(x,y,s){
+ oval(x+4,y,s*.7,s*.25,'#102d2966');rect(x-2,y-12,4,13,'#664e36')
+ for(let i=0;i<3;i++){let a=y-s*(1.3+i*.43),w=s*(.8-.13*i);tri(x,a,w,s*1.17,['#123d36','#195343','#28705a'][i]);tri(x-w*.22,a+s*.34,w*.45,s*.65,'#45907566')}
+}
+const bg=document.createElement('canvas');bg.width=800;bg.height=1280
+rect(0,0,400,640,'#477961')
+for(let i=0;i<500;i++)oval(rand()*400,rand()*640,rand()*28,rand()*16,rand()>.5?'#acc56b16':'#003c3517')
+c.lineCap='round';c.lineJoin='round'
+for(let w of [40,31]){
+ c.beginPath();c.moveTo(57,127);c.bezierCurveTo(190,135,106,283,200,312);c.bezierCurveTo(325,350,251,176,343,161);c.moveTo(200,312);c.bezierCurveTo(165,428,55,353,105,505);c.lineWidth=w;c.strokeStyle=w===40?'#b9ac6e55':'#c5b77977';c.stroke()
+}
+for(let i=0;i<950;i++)rect(rand()*400,rand()*610,1+rand()*3,2,rand()>.35?'#d5d98755':'#10342944')
+for(let y=45;y<625;y+=22)for(let x=0;x<410;x+=23)if(x<24||x>368||y<99||y>560||rand()<.105)tree(x+rand()*14,y+rand()*10,10+rand()*11)
+bg.getContext('2d').drawImage(cv,0,0)
+function draw(){
+ c.drawImage(bg,0,0,400,640)
+ let open=count()===3,pulse=3*Math.sin(now*5)
+ oval(200,312,32,32,'#153e38bb');ring(200,312,28,open?'#92ffc8':'#acc6aa');text('H',200,322,30,open?'#92ffc8':'#acc6aa')
+ if(open)ring(200,312,37+pulse,'#92ffc8')
+ for(let {x,y,on} of towers){
+ let f=on?'#91ffca':'#ffcf57'
+ oval(x,y,23,23,'#102c32aa');ring(x,y,24+pulse,f)
+ tri(x,y-16,10,31,f);tri(x,y-5,6,20,'#184337');rect(x-6,y+5,12,3,f);oval(x,y-14,5,5,f);ring(x,y-14,9,f,1.5)
+ if(on)text('✓',x+17,y-13,19)
+ }
+ for(let w of wolves){
+ c.save();c.translate(w.x,w.y);c.rotate(w.a);oval(-4,3,18,9,'#09252355');oval(-12,0,10,4,'#273344');oval(-3,0,12,8,'#354052');oval(6,0,9,9,'#232837');tri(3,-12,4,8,'#222838');tri(3,12,4,-8,'#222838');oval(13,0,5,4,'#b1af9f');for(let i of [-4,4])oval(9,i,2,1.7,'#ff574b');c.restore()
+ }
+ let {x,y}=p
+ oval(x,y+8,13,6,'#13292177')
+ if(inv>0)ring(x,y,17+pulse,'#b7ffff')
+ oval(x,y,12,12,'#182a32');oval(x,y,10,10,'#ff763c');oval(x,y-6,9,9,'#ffdb9d');oval(x,y-10,11,6,'#934220');oval(x,y-13,8,6,'#ffa44a')
+ for(let i of [-3,3])oval(x+i,y-5,1,1.5,'#1b302c')
+ rect(x-6,y+2,12,7,'#a64220')
+ rect(0,0,400,56,'#0b2728');rect(0,568,400,72,'#0b2728')
+ text('♥'.repeat(hp),51,35,21,'#ff816d');text('訊號 '+count()+' / 3',158,35,16);text('◷ '+Math.max(0,Math.ceil(clock))+' s',268,35,19,clock<11?'#ff806b':'#ffcf69')
+ text(flash>0?msg:open?'返回中央 H 撤離':'靠近金色訊號塔',125,610,16)
+ dash.disabled=cd>0;dash.textContent=cd>0?cd.toFixed(1)+' 秒':'衝刺 ↗'
+ if(stick){ring(stick.x,stick.y,32,'#fff9');let a=Math.atan2(stick.end.y-stick.y,stick.end.x-stick.x),r=Math.min(31,dist(stick,stick.end));oval(stick.x+r*Math.cos(a),stick.y+r*Math.sin(a),13,13,'#fffa')}
+}
+function frame(t){let dt=Math.min(.05,(t-last)/1000);last=t;now=t/1000;if(state==='play')update(dt);draw();requestAnimationFrame(frame)}
+reset();requestAnimationFrame(frame)
+</script></html>
