@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>落日追緝 2｜灣城車手</title>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>落日追緝 3｜灣城車手</title>
 <style>
 :root{--a:#79ffda;--b:#ffca65;--glass:#0b1124df;--pad:max(14px,env(safe-area-inset-left));--pad-r:max(14px,env(safe-area-inset-right));--bottom:max(14px,env(safe-area-inset-bottom));--control-h:clamp(54px,10vh,84px);color-scheme:dark}
 *{box-sizing:border-box;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
@@ -40,16 +40,19 @@ h1{font:italic 1000 clamp(45px,min(8vw,11vh),88px)/1.12 system-ui;letter-spacing
 @media(pointer:fine){#enter{top:172px}}
 @media(max-width:440px){#nav{top:78px;left:calc(var(--pad) + 101px);transform:none;padding:5px;gap:2px;font-size:11px}#arrow{font-size:17px}#map{width:96px}#dash{min-width:0!important;max-width:82px}.actions:has(#again:not([hidden])){display:grid;grid-template-columns:1fr 1fr}.actions button{white-space:nowrap;padding:8px 4px}}
 @media(max-height:510px){#toast{top:74px}}
+#levels button{flex:1 1 auto;font-size:clamp(12px,3vw,14px)}
+#course{font-size:13px;padding:3px 9px;min-height:28px;color:#75ffec}
+@media(max-height:360px){#menu section{width:min(440px,85vw)}#tips{margin:2px 0}}
 </style></head><body>
 <div id="flash"></div>
 <div id="hud" hidden><div id="info"><span id="hp"></span>　<span id="time"></span><br><span id="goal"></span></div><canvas width="420" height="420" id="map"></canvas>
 <div id="nav"><span id="arrow">↑</span><span id="dist"></span></div><div id="dash"><span id="speed">0</span> KM/H<div id="tank"><div id="fuel"></div></div><span id="motion">NITRO</span></div>
 <button id="enter" hidden>下車</button><button id="pause" aria-label="暫停">Ⅱ</button><div id="toast"></div></div>
 <div id="controls" hidden><div style="left:var(--pad)"><button id="left">◀</button><button id="right">▶</button><button id="drift">甩尾</button></div><div style="right:var(--pad-r)"><button id="boost">氮氣</button><button id="down">煞車</button><button id="up">油門</button></div></div>
-<div id="menu"><section><small>BAY CITY　/　02</small><h1 id="title">落日追緝</h1><div id="panel">
-<div id="levels"><button>01</button><button>02</button><button>03</button><button>自由駕駛</button></div>
-<div id="brief">灣城車手</div><div id="desc">正在準備街景…</div><div id="best"></div>
+<div id="menu"><section><small>BAY CITY　/　03</small><h1 id="title">落日追緝</h1><div id="panel">
+<div id="levels"><button>01</button><button>02</button><button>03</button><button id="race">競速</button><button>自由駕駛</button></div>
+<button hidden id="course"></button><div id="brief">灣城車手</div><div id="desc">正在準備街景…</div><div id="best"></div>
 <div class="actions"><button id="again" hidden>再接單</button><button id="start" disabled>準備中</button><button id="restart" hidden>重開</button><button id="home" hidden>選關</button></div>
 <div class="opts"><button id="paint">車漆</button><button id="sound">音效：開</button><button id="view">追車鏡頭</button><button id="quality">自動畫質</button></div></div>
 <div id="tips"></div></section></div>
-<script src="drive.js?v=bay4gps" onerror="document.getElementById('desc').textContent='載入失敗，請重新整理。'"></script></body></html>
+<script src="drive.js?v=bay5race" onerror="document.getElementById('desc').textContent='載入失敗，請重新整理。'"></script></body></html>
