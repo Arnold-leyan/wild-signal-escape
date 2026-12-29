@@ -67,7 +67,7 @@ h1{font:italic 1000 clamp(45px,min(8vw,11vh),88px)/1.12 system-ui;letter-spacing
 #dash[data-walk] #motion{font:700 11px system-ui;letter-spacing:0}
 #dash[data-walk]{padding:6px 8px}
 @media(max-height:360px){#menu{align-items:safe center;padding-block:3px}#menu h1{margin-block:0 3px;font-size:26px}#panel{padding-block:5px}#brief{margin-block:3px 2px}#desc{line-height:1.35}#best,.opts{margin-block:2px}#menu section{line-height:1.2}}
-</style></head><body>
+#tour{float:right;color:#85ffea;font-size:13px;padding:5px 9px;min-height:34px}#desc{clear:both}</style></head><body>
 <div id="flash"></div>
 <div id="hud" hidden><div id="info"><span id="hp"></span>　<span id="time"></span><br><span id="goal"></span></div><canvas width="420" height="420" id="map"></canvas>
 <div id="nav"><span id="arrow">↑</span><span id="dist"></span></div><div id="dash"><span id="gauge"><span id="speed">0</span> KM/H</span><span id="pace" hidden></span><div id="tank"><div id="fuel"></div></div><span id="motion">NITRO</span></div>
@@ -75,8 +75,8 @@ h1{font:italic 1000 clamp(45px,min(8vw,11vh),88px)/1.12 system-ui;letter-spacing
 <div id="controls" hidden><div id="zone"><div id="pad"><div id="knob"></div></div></div><div style="left:var(--pad)"><button id="left">◀</button><button id="right">▶</button><button id="drift">甩尾</button></div><div style="right:var(--pad-r)"><button id="boost">氮氣</button><button id="down">煞車</button><button id="up">油門</button></div></div>
 <div id="menu"><section><small>BAY CITY　/　03</small><h1 id="title">落日追緝</h1><div id="panel">
 <div id="levels"><button>01</button><button>02</button><button>03</button><button id="race">競速</button><button id="hunt">夜逃</button><button>自由駕駛</button></div>
-<button hidden id="course"></button><div id="brief">灣城車手</div><div id="desc">正在準備街景…</div><div id="best"></div>
+<button hidden id="course"></button><button id="tour" hidden>停車挑戰</button><div id="brief">灣城車手</div><div id="desc">正在準備街景…</div><div id="best"></div>
 <div class="actions"><button id="again" hidden>再接單</button><button id="start" disabled>準備中</button><button id="restart" hidden>重開</button><button id="home" hidden>選關</button></div>
 <div class="opts"><button id="paint">車漆</button><button id="sound">音效：開</button><button id="view">追車鏡頭</button><button id="quality">自動畫質</button></div></div>
 <button id="layout"></button> <button hidden id="assist" style="padding:3px 8px;min-height:28px;font-size:12px;color:#90ffdc"></button> <div id="tips"></div></section></div>
-<script src="drive.js?v=bay20compass" onerror="document.getElementById('desc').textContent='載入失敗，請重新整理。'"></script></body></html>
+<script src="drive.js?v=bay21park" onerror="document.getElementById('desc').textContent='載入失敗，請重新整理。'"></script></body></html>
