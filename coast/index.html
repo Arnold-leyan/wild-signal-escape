@@ -44,16 +44,35 @@ h1{font:italic 1000 clamp(45px,min(8vw,11vh),88px)/1.12 system-ui;letter-spacing
 #course{font-size:13px;padding:3px 9px;min-height:28px;color:#75ffec}
 @media(max-height:360px){#menu section{width:min(440px,85vw)}#tips{margin:2px 0}}
 @media(max-width:360px){#levels{gap:3px}#levels button{padding:6px 2px;font-size:12px}}
+
+#zone,#layout{display:none}
+@media(pointer:coarse){
+ #layout{display:inline-block;color:#90ffdc;font-size:12px;padding:4px 8px;min-height:31px}
+ #tips{display:inline;font-size:12px}
+ .analog #controls #zone{display:block;pointer-events:auto;bottom:0;left:0;width:46%;height:min(43vh,230px);touch-action:none}
+ #pad{position:absolute;width:clamp(84px,23vmin,124px);aspect-ratio:1;top:61%;left:46%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#57f3d43d,#0b142a99);border:2px solid #a5fff69c;box-shadow:0 0 0 5px #0c162542;opacity:.83;pointer-events:none}
+ #pad:before{content:'⌃';position:absolute;text-align:center;top:0;width:100%;color:#94ffe9;font-size:21px}
+ #knob{position:absolute;inset:29%;border-radius:50%;background:#82ffe4d9;box-shadow:0 3px 9px #0006;border:2px solid #ecfffe}
+ .analog #controls #up,.analog #controls #left,.analog #controls #right{display:none}
+ .analog #controls button{width:clamp(44px,14vw,78px);font-size:14px}
+ .analog #controls #drift{position:fixed;bottom:var(--bottom);right:calc(var(--pad-r) + 2 * clamp(44px,14vw,78px) + 12px)}
+ .analog #controls #down{background:#83284dc9}
+ .analog #controls #boost{background:#087264cc}
+}
+@media(pointer:coarse) and (max-height:360px){#layout{min-height:24px;padding:2px 6px}#tips{font-size:11px}}
+
+@media(pointer:coarse) and (orientation:portrait){#toast{bottom:auto;top:calc(78px + clamp(96px,23vw,170px) + 8px);font-size:12px;width:max-content;max-width:90vw;padding:5px 10px}}
+@media(pointer:coarse) and (orientation:landscape){.analog #controls button{width:min(11vw,76px)}.analog #controls #drift{right:calc(var(--pad-r) + 2 * min(11vw,76px) + 12px)}}
 </style></head><body>
 <div id="flash"></div>
 <div id="hud" hidden><div id="info"><span id="hp"></span>　<span id="time"></span><br><span id="goal"></span></div><canvas width="420" height="420" id="map"></canvas>
 <div id="nav"><span id="arrow">↑</span><span id="dist"></span></div><div id="dash"><span id="speed">0</span> KM/H<div id="tank"><div id="fuel"></div></div><span id="motion">NITRO</span></div>
 <button id="enter" hidden>下車</button><button id="pause" aria-label="暫停">Ⅱ</button><div id="toast"></div></div>
-<div id="controls" hidden><div style="left:var(--pad)"><button id="left">◀</button><button id="right">▶</button><button id="drift">甩尾</button></div><div style="right:var(--pad-r)"><button id="boost">氮氣</button><button id="down">煞車</button><button id="up">油門</button></div></div>
+<div id="controls" hidden><div id="zone"><div id="pad"><div id="knob"></div></div></div><div style="left:var(--pad)"><button id="left">◀</button><button id="right">▶</button><button id="drift">甩尾</button></div><div style="right:var(--pad-r)"><button id="boost">氮氣</button><button id="down">煞車</button><button id="up">油門</button></div></div>
 <div id="menu"><section><small>BAY CITY　/　03</small><h1 id="title">落日追緝</h1><div id="panel">
 <div id="levels"><button>01</button><button>02</button><button>03</button><button id="race">競速</button><button id="hunt">夜逃</button><button>自由駕駛</button></div>
 <button hidden id="course"></button><div id="brief">灣城車手</div><div id="desc">正在準備街景…</div><div id="best"></div>
 <div class="actions"><button id="again" hidden>再接單</button><button id="start" disabled>準備中</button><button id="restart" hidden>重開</button><button id="home" hidden>選關</button></div>
 <div class="opts"><button id="paint">車漆</button><button id="sound">音效：開</button><button id="view">追車鏡頭</button><button id="quality">自動畫質</button></div></div>
-<div id="tips"></div></section></div>
-<script src="drive.js?v=bay6hunt" onerror="document.getElementById('desc').textContent='載入失敗，請重新整理。'"></script></body></html>
+<button id="layout"></button> <div id="tips"></div></section></div>
+<script src="drive.js?v=bay7stick" onerror="document.getElementById('desc').textContent='載入失敗，請重新整理。'"></script></body></html>
