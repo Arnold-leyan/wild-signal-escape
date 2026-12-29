@@ -1,8 +1,44 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>荒野逃生｜落日追緝</title>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>落日追緝 2｜灣城車手</title>
 <style>
-*{box-sizing:border-box;touch-action:none;user-select:none}body{margin:0;background:#221532;color:white;font:bold 15px system-ui;overflow:hidden}canvas{display:block}#hud,#menu,#controls{position:fixed;inset:0;pointer-events:none}#menu{background:linear-gradient(90deg,#180c2ee8,transparent 85%),linear-gradient(0deg,#140c25a6,transparent 40%);display:flex;align-items:center;padding:0 7vw;pointer-events:auto}small{letter-spacing:4px;color:#6dffdf}h1{font:italic 1000 clamp(42px,min(10vw,16vh),110px)/1 system-ui;margin:15px 0;letter-spacing:-.06em;text-shadow:3px 4px #c73268}p{line-height:1.65;text-shadow:0 1px 4px #171125}button{color:white;pointer-events:auto;background:#18132b99;border:1px solid #fff6;border-radius:19px;font:bold 18px system-ui;height:clamp(50px,10vh,78px);min-width:clamp(48px,14vw,84px);cursor:pointer}#start{background:#72ffdd;color:#181328;padding:0 32px;height:52px;border:none;border-radius:12px;box-shadow:0 5px #2c777f}button:active,.held{background:#fd467f}#hud>*,#controls>div{position:absolute}#info,#dash{padding:10px 15px;background:#18132bcc;border-radius:14px;line-height:1.6}#info{top:14px;left:14px}#dash{right:14px;top:74px;text-align:right;font:italic bold 12px system-ui}#speed{font-size:24px}#fuel{height:5px;background:#65ffdc;margin-top:6px}#pause{right:14px;top:14px;height:46px;min-width:46px}#map{left:14px;top:96px;width:clamp(86px,22vw,150px);border-radius:14px;border:2px solid #fff5}#controls>div{bottom:max(14px,env(safe-area-inset-bottom));display:flex;gap:5px}#boost{color:#68ffea}#up{background:#127d78cd}#toast{bottom:28%;left:50%;transform:translateX(-50%);white-space:nowrap;text-shadow:0 2px 5px black;color:#ffeb78}[hidden]{display:none!important}@media(max-height:460px){#map{width:80px}p{margin:6px 0}h1{margin:8px 0}}@media(pointer:fine){#controls{display:none}}
-</style>
-<body><div id="hud" hidden><div id="info"></div><canvas id="map" width="240" height="240"></canvas><button id="pause">Ⅱ</button><div id="dash"><span id="speed">0</span> KM/H<div id="fuel"></div></div><div id="toast"></div></div>
-<div id="controls" hidden><div style="left:3%"><button id="left">◀</button><button id="right">▶</button></div><div style="right:3%"><button id="boost">氮氣</button><button id="down">煞車</button><button id="up">油門</button></div></div>
-<div id="menu"><section><small>SUNSET / 03　•　荒野逃生</small><h1 id="title">落日追緝</h1><p id="desc">90 秒內穿過三道金環，再回到海岸撤離。<br>小地圖：黃色是目標，紅色是追兵。</p><p>方向鍵或 WASD 駕駛・空白鍵氮氣<br>手機用雙手操作，長按煞車可倒車。</p><button id="start">發動引擎　→</button></section></div>
-<script src="drive.js"></script></body></html>
+:root{--a:#79ffda;--b:#ffca65;--glass:#0b1124df;--pad:max(14px,env(safe-area-inset-left));color-scheme:dark}
+*{box-sizing:border-box;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#140f26;color:#fff;overflow:hidden;font:700 15px system-ui,"PingFang TC",sans-serif}
+canvas{display:block}button{font:inherit;color:white;cursor:pointer;border:1px solid #ffffff38;background:#101429c9;border-radius:13px;padding:11px 15px;min-height:42px;letter-spacing:.03em}
+button:focus-visible{outline:2px solid white}button:active,.held{transform:scale(.96);background:#ee427b!important}button:disabled{opacity:.55}
+[hidden]{display:none!important}#hud,#controls,#menu,#flash{position:fixed;inset:0;pointer-events:none}button{pointer-events:auto}
+#menu{display:flex;align-items:center;background:linear-gradient(95deg,#080e21f2 0%,#130d26a8 33%,transparent 70%),linear-gradient(0deg,#0e1021ae,transparent 40%);padding:4vh 6vw;overflow:auto;pointer-events:auto;touch-action:pan-y}
+section{width:min(410px,100%);margin:auto 0;touch-action:pan-y}small{letter-spacing:.19em;font:900 12px system-ui;color:var(--a);text-shadow:0 2px 5px #110921}
+h1{font:italic 1000 clamp(45px,min(8vw,11vh),88px)/1.12 system-ui;letter-spacing:-.065em;margin:8px 0 19px;text-shadow:2px 4px #ec366d}
+#panel{border-radius:18px;padding:15px;background:#0b1123d9;border:1px solid #ffffff30;box-shadow:0 12px 50px #0003}
+#levels,.actions,.opts{display:flex;gap:6px}#levels button{font-size:14px;flex:1;white-space:nowrap;padding:8px 3px;min-height:39px}#levels .sel{background:var(--a);color:#09172a}
+#brief{color:var(--b);font-size:18px;margin:13px 0 4px}#desc{line-height:1.55;font-size:14px;color:#e5e5f1;margin:0 0 10px;white-space:pre-line}
+#best{font-size:12px;color:var(--a);margin-bottom:10px}
+#start{background:var(--a);color:#11162a;font-weight:950;flex:1;font-size:17px}#restart,#home{padding:8px 12px}
+.opts{margin-top:10px}.opts button{font-size:13px;flex:1;white-space:nowrap;padding:6px 0;min-height:35px}
+#tips{font-size:13px;color:#fff;line-height:1.6;margin:10px 0 0;text-shadow:1px 1px 4px black}
+#hud>*,#controls>div{position:absolute}#info,#dash,#nav,#toast{background:var(--glass);padding:9px 13px;border:1px solid #ffffff25;border-radius:13px;box-shadow:0 5px 15px #0002}
+#info{top:14px;left:var(--pad);line-height:1.6;font-size:14px;font-variant-numeric:tabular-nums}#hp{color:#ff668f}#goal{color:var(--b)}
+#map{left:var(--pad);top:88px;width:clamp(96px,23vw,170px);border-radius:16px;border:1px solid #ffffff55}
+#pause{right:var(--pad);top:14px;font-size:18px;padding:8px 14px}
+#dash{right:var(--pad);top:68px;text-align:right;font:italic 800 11px system-ui;color:#ccd0df}
+#speed{font-size:29px;color:white;font-variant-numeric:tabular-nums}#tank{width:80px;height:5px;background:#505663;margin:5px 0 3px;border-radius:8px;overflow:hidden}#fuel{background:var(--a);height:100%;transform-origin:left}
+#nav,#toast{left:50%;transform:translateX(-50%);white-space:nowrap}#nav{top:14px;color:var(--b);display:flex;gap:8px;align-items:center;font-size:14px}#arrow{font-size:23px;line-height:1}
+#toast{bottom:30%;font-size:15px;color:var(--a)}#toast:empty{display:none}
+#controls>div{bottom:max(14px,env(safe-area-inset-bottom));display:flex;gap:6px;align-items:end}#controls button{padding:0;width:clamp(44px,14.5vw,86px);height:clamp(54px,10vh,84px);border-radius:21px;font-size:17px;background:#0f142bae;border-color:#fff7}
+#controls #up{background:#077c70dc}#controls #boost{color:var(--a)}#controls #drift{color:var(--b)}#flash{box-shadow:inset 0 0 65px #fa1348;opacity:0}
+@media(pointer:fine){#controls{display:none}}
+@media(max-width:600px) and (orientation:portrait){#menu{align-items:end;background:linear-gradient(0deg,#0c0c22ee 0%,#0c0c22bb 39%,transparent 74%);padding:15px 4vw max(16px,env(safe-area-inset-bottom))}section{margin:0 auto}h1{font-size:48px;margin-bottom:12px}#info{font-size:12px;padding:8px}#nav{font-size:12px;padding:9px}#dash{padding:6px}#speed{font-size:21px}#toast{bottom:25%}#map{top:78px}#controls button{width:calc((100vw - 2 * var(--pad) - 34px) / 6);font-size:14px;border-radius:15px}}
+@media(max-height:510px){#menu{padding:8px 4vw}section{width:min(410px,60vw)}h1{font-size:32px;display:inline-block;margin:0 0 8px 8px}small{font-size:10px}#panel{padding:9px}#tips{font-size:11px;margin:5px 0}#brief{font-size:15px;margin-top:6px}#desc{font-size:12px;margin-bottom:4px}#levels button,.opts button{min-height:30px;padding:4px}#map{width:92px}#controls button{height:52px;width:62px}#toast{bottom:auto;top:19%;font-size:12px}#nav{padding:6px 12px}#best,.opts{margin:4px 0}}
+</style></head><body>
+<div id="flash"></div>
+<div id="hud" hidden><div id="info"><span id="hp"></span>　<span id="time"></span><br><span id="goal"></span></div><canvas width="420" height="420" id="map"></canvas>
+<div id="nav"><span id="arrow">↑</span><span id="dist"></span></div><div id="dash"><span id="speed">0</span> KM/H<div id="tank"><div id="fuel"></div></div>NITRO</div>
+<button id="pause" aria-label="暫停">Ⅱ</button><div id="toast"></div></div>
+<div id="controls" hidden><div style="left:var(--pad)"><button id="left">◀</button><button id="right">▶</button><button id="drift">甩尾</button></div><div style="right:var(--pad)"><button id="boost">氮氣</button><button id="down">煞車</button><button id="up">油門</button></div></div>
+<div id="menu"><section><small>BAY CITY　/　02</small><h1 id="title">落日追緝</h1><div id="panel">
+<div id="levels"><button>01</button><button>02</button><button>03</button><button>自由駕駛</button></div>
+<div id="brief">灣城車手</div><div id="desc">正在準備街景…</div><div id="best"></div>
+<div class="actions"><button id="start" disabled>準備中</button><button id="restart" hidden>重開</button><button id="home" hidden>選關</button></div>
+<div class="opts"><button id="paint">車漆</button><button id="sound">音效：開</button><button id="view">追車鏡頭</button><button id="quality">自動畫質</button></div></div>
+<div id="tips"></div></section></div>
+<script src="drive.js?v=bay2" onerror="document.getElementById('desc').textContent='載入失敗，請重新整理。'"></script></body></html>
