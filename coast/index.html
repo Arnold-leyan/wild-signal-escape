@@ -1,82 +1,32 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>落日追緝 3｜灣城車手</title>
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>落日追緝｜信義漫遊</title>
+<script>if(['#park','#hunt','#free','#race'].includes(location.hash))location.replace('bay.html'+location.hash)</script>
 <style>
-:root{--a:#79ffda;--b:#ffca65;--glass:#0b1124df;--pad:max(14px,env(safe-area-inset-left));--pad-r:max(14px,env(safe-area-inset-right));--bottom:max(14px,env(safe-area-inset-bottom));--control-h:clamp(54px,10vh,84px);color-scheme:dark}
-*{box-sizing:border-box;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:#140f26;color:#fff;overflow:hidden;font:700 15px system-ui,"PingFang TC",sans-serif}
-canvas{display:block}button{font:inherit;color:white;cursor:pointer;border:1px solid #ffffff38;background:#101429c9;border-radius:13px;padding:11px 15px;min-height:42px;letter-spacing:.03em}
-button:focus-visible{outline:2px solid white}button:active,.held{transform:scale(.96);background:#ee427b!important}button:disabled{opacity:.55}
-[hidden]{display:none!important}#hud,#controls,#menu,#flash{position:fixed;inset:0;pointer-events:none}button{pointer-events:auto}
-#menu{display:flex;align-items:center;background:linear-gradient(95deg,#080e21f2 0%,#130d26a8 33%,transparent 70%),linear-gradient(0deg,#0e1021ae,transparent 40%);padding:4vh 6vw;overflow:auto;pointer-events:auto;touch-action:pan-y}
-section{width:min(410px,100%);margin:auto 0;touch-action:pan-y}small{letter-spacing:.19em;font:900 12px system-ui;color:var(--a);text-shadow:0 2px 5px #110921}
-h1{font:italic 1000 clamp(45px,min(8vw,11vh),88px)/1.12 system-ui;letter-spacing:-.065em;margin:8px 0 19px;text-shadow:2px 4px #ec366d}
-#panel{border-radius:18px;padding:15px;background:#0b1123d9;border:1px solid #ffffff30;box-shadow:0 12px 50px #0003}
-#levels,.actions,.opts{display:flex;gap:6px}#levels button{font-size:14px;flex:1;white-space:nowrap;padding:8px 3px;min-height:39px}#levels .sel{background:var(--a);color:#09172a}
-#brief{color:var(--b);font-size:18px;margin:13px 0 4px}#desc{line-height:1.55;font-size:14px;color:#e5e5f1;margin:0 0 10px;white-space:pre-line}
-#best{font-size:12px;color:var(--a);margin-bottom:10px}
-#start{background:var(--a);color:#11162a;font-weight:950;flex:1;font-size:17px}#restart,#home{padding:8px 12px}
-.opts{margin-top:10px}.opts button{font-size:13px;flex:1;white-space:nowrap;padding:6px 0;min-height:35px}
-#tips{font-size:13px;color:#fff;line-height:1.6;margin:10px 0 0;text-shadow:1px 1px 4px black}
-#hud>*,#controls>div{position:absolute}#info,#dash,#nav,#toast{background:var(--glass);padding:9px 13px;border:1px solid #ffffff25;border-radius:13px;box-shadow:0 5px 15px #0002}
-#info{top:14px;left:var(--pad);line-height:1.6;font-size:14px;font-variant-numeric:tabular-nums}#hp{color:#ff668f}#goal{color:var(--b)}
-#map{left:var(--pad);top:88px;width:clamp(96px,23vw,170px);border-radius:16px;border:1px solid #ffffff55}
-#pause{right:var(--pad-r);top:14px;font-size:18px;padding:8px 14px}
-#dash{right:var(--pad-r);top:68px;text-align:right;font:italic 800 11px system-ui;color:#ccd0df}
-#speed{font-size:29px;color:white;font-variant-numeric:tabular-nums}#tank{width:80px;max-width:100%;height:5px;background:#505663;margin:5px 0 3px;border-radius:8px;overflow:hidden}#fuel{background:var(--a);height:100%;transform-origin:left}
-#nav,#toast{left:50%;transform:translateX(-50%);white-space:nowrap}#nav{top:14px;color:var(--b);display:flex;gap:8px;align-items:center;font-size:14px}#arrow{font-size:23px;line-height:1}
-#toast{bottom:30%;font-size:15px;color:var(--a)}#toast:empty{display:none}
-#controls>div{bottom:var(--bottom);display:flex;gap:6px;align-items:end}#controls button{padding:0;width:clamp(44px,14.5vw,86px);height:var(--control-h);border-radius:21px;font-size:17px;background:#0f142bae;border-color:#fff7}
-#controls #up{background:#077c70dc}#controls #boost{color:var(--a)}#controls #drift{color:var(--b)}#flash{box-shadow:inset 0 0 65px #fa1348;opacity:0}
-@media(pointer:fine){#controls{display:none}}
-@media(max-width:600px) and (orientation:portrait){#menu{align-items:end;background:linear-gradient(0deg,#0c0c22ee 0%,#0c0c22bb 39%,transparent 74%);padding:15px 4vw max(16px,env(safe-area-inset-bottom))}section{margin:0 auto}h1{font-size:48px;margin-bottom:12px}#info{font-size:12px;padding:8px}#nav{font-size:12px;padding:9px}#dash{padding:6px}#speed{font-size:21px}#toast{bottom:25%}#map{top:78px}#controls button{width:calc((100vw - var(--pad) - var(--pad-r) - 34px) / 6);font-size:14px;border-radius:15px}}
-@media(max-height:510px){#menu{padding:8px 4vw}section{width:min(410px,60vw)}h1{font-size:32px;display:inline-block;margin:0 0 8px 8px}small{font-size:10px}#panel{padding:9px}#tips{font-size:11px;margin:5px 0}#brief{font-size:15px;margin-top:6px}#desc{font-size:12px;margin-bottom:4px}#levels button,.opts button{min-height:30px;padding:4px}#map{width:92px}:root{--control-h:52px}#controls button{width:min(62px,calc((100vw - var(--pad) - var(--pad-r) - 34px) / 6))}#toast{bottom:auto;top:19%;font-size:12px}#nav{padding:6px 12px}#best,.opts{margin:4px 0}}
-#enter{right:var(--pad-r);top:151px;min-height:46px;padding:7px 14px;background:#113841f5;border-color:#85efca;color:#fff;min-width:88px}
-#enter::after{content:attr(data-help);display:block;font-size:10px;color:#c4ecdf;margin-top:2px;min-height:13px}
-#toast{max-width:calc(100vw - var(--pad) - var(--pad-r));white-space:normal;text-align:center}
-#dash #motion{white-space:nowrap}#dash[data-walk]{min-width:88px}
-@media(pointer:coarse){#enter{top:auto;bottom:calc(var(--bottom) + var(--control-h) + 8px)}}
-
-#nav.switchable{pointer-events:auto;cursor:pointer;display:grid;grid-template-columns:auto auto;gap:2px 4px}
-#nav.switchable:after{content:'點此切換導航';font-size:10px;text-align:center;grid-column:1/-1}
-@media(pointer:fine){#enter{top:172px}}
-@media(max-width:440px){#nav{top:78px;left:calc(var(--pad) + 101px);transform:none;padding:5px;gap:2px;font-size:11px}#arrow{font-size:17px}#map{width:96px}#dash{min-width:0!important;max-width:82px}.actions:has(#again:not([hidden])){display:grid;grid-template-columns:1fr 1fr}.actions button{white-space:nowrap;padding:8px 4px}}
-@media(max-height:510px){#toast{top:74px}}
-#levels button{flex:1 1 auto;font-size:clamp(12px,3vw,14px)}
-#course{font-size:13px;padding:3px 9px;min-height:28px;color:#75ffec}
-@media(max-height:360px){#menu section{width:min(440px,85vw)}#tips{margin:2px 0}}
-@media(max-width:360px){#levels{gap:3px}#levels button{padding:6px 2px;font-size:12px}}
-
-#zone,#layout{display:none}
-@media(pointer:coarse){
- #layout{display:inline-block;color:#90ffdc;font-size:12px;padding:4px 8px;min-height:31px}
- #tips{display:block;margin-top:4px;font-size:12px}
- .analog #controls #zone{display:block;pointer-events:auto;bottom:0;left:0;width:46%;height:min(43vh,230px);touch-action:none}
- #pad{position:absolute;width:clamp(84px,23vmin,124px);aspect-ratio:1;top:61%;left:46%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#57f3d43d,#0b142a99);border:2px solid #a5fff69c;box-shadow:0 0 0 5px #0c162542;opacity:.83;pointer-events:none}
- #pad:before{content:'⌃';position:absolute;text-align:center;top:0;width:100%;color:#94ffe9;font-size:21px}
- #knob{position:absolute;inset:29%;border-radius:50%;background:#82ffe4d9;box-shadow:0 3px 9px #0006;border:2px solid #ecfffe}
- .analog #controls #up,.analog #controls #left,.analog #controls #right{display:none}
- .analog #controls button{width:clamp(44px,14vw,78px);font-size:14px}
- .analog #controls #drift{position:fixed;bottom:var(--bottom);right:calc(var(--pad-r) + 2 * clamp(44px,14vw,78px) + 12px)}
- .analog #controls #down{background:#83284dc9}
- .analog #controls #boost{background:#087264cc}
-}
-@media(pointer:coarse) and (max-height:360px){#layout{min-height:24px;padding:2px 6px}#tips{font-size:11px}}
-
-@media(pointer:coarse) and (orientation:portrait){#toast{bottom:auto;top:calc(78px + clamp(96px,23vw,170px) + 8px);font-size:12px;width:max-content;max-width:90vw;padding:5px 10px}}
-@media(pointer:coarse) and (orientation:landscape){.analog #controls button{width:min(11vw,76px)}.analog #controls #drift{right:calc(var(--pad-r) + 2 * min(11vw,76px) + 12px)}}
-#dash[data-walk] #pace{display:block;font:800 15px system-ui;color:#94ffe1}
-#dash[data-walk] #motion{font:700 11px system-ui;letter-spacing:0}
-#dash[data-walk]{padding:6px 8px}
-@media(max-height:360px){#menu{align-items:safe center;padding-block:3px}#menu h1{margin-block:0 3px;font-size:26px}#panel{padding-block:5px}#brief{margin-block:3px 2px}#desc{line-height:1.35}#best,.opts{margin-block:2px}#menu section{line-height:1.2}}
-#tour{float:right;color:#85ffea;font-size:13px;padding:5px 9px;min-height:34px}#desc{clear:both}</style></head><body>
-<div id="flash"></div>
-<div id="hud" hidden><div id="info"><span id="hp"></span>　<span id="time"></span><br><span id="goal"></span></div><canvas width="420" height="420" id="map"></canvas>
-<div id="nav"><span id="arrow">↑</span><span id="dist"></span></div><div id="dash"><span id="gauge"><span id="speed">0</span> KM/H</span><span id="pace" hidden></span><div id="tank"><div id="fuel"></div></div><span id="motion">NITRO</span></div>
-<button id="enter" hidden>下車</button><button id="pause" aria-label="暫停">Ⅱ</button><div id="toast"></div></div>
-<div id="controls" hidden><div id="zone"><div id="pad"><div id="knob"></div></div></div><div style="left:var(--pad)"><button id="left">◀</button><button id="right">▶</button><button id="drift">甩尾</button></div><div style="right:var(--pad-r)"><button id="boost">氮氣</button><button id="down">煞車</button><button id="up">油門</button></div></div>
-<div id="menu"><section><small>BAY CITY　/　03</small><h1 id="title">落日追緝</h1><div id="panel">
-<div id="levels"><button>01</button><button>02</button><button>03</button><button id="race">競速</button><button id="hunt">夜逃</button><button>自由駕駛</button></div>
-<button hidden id="course"></button><button id="tour" hidden>停車挑戰</button><div id="brief">灣城車手</div><div id="desc">正在準備街景…</div><div id="best"></div>
-<div class="actions"><button id="again" hidden>再接單</button><button id="start" disabled>準備中</button><button id="restart" hidden>重開</button><button id="home" hidden>選關</button></div>
-<div class="opts"><button id="paint">車漆</button><button id="sound">音效：開</button><button id="view">追車鏡頭</button><button id="quality">自動畫質</button></div></div>
-<button id="layout"></button> <button hidden id="assist" style="padding:3px 8px;min-height:28px;font-size:12px;color:#90ffdc"></button> <div id="tips"></div></section></div>
-<script src="drive.js?v=bay21park" onerror="document.getElementById('desc').textContent='載入失敗，請重新整理。'"></script></body></html>
+*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#241f37;color:white;font:700 14px system-ui;overflow:hidden;--l:max(14px,env(safe-area-inset-left));--r:max(14px,env(safe-area-inset-right));--b:max(18px,env(safe-area-inset-bottom))}
+[hidden]{display:none!important}button,a,.glass{font:inherit;color:white;border:1px solid #fffeef3d;background:#0b1228ce;border-radius:15px;box-shadow:0 4px 12px #15122b30;padding:10px;cursor:pointer;text-decoration:none}
+button:active,.held{background:#168c87}#map,#zone,#ops,#bar,#notice,#panel,#road{position:fixed}
+#map{left:var(--l);top:14px;width:clamp(100px,26vmin,150px);aspect-ratio:1;padding:0;border:2px solid #fff8;border-radius:22px;overflow:hidden}canvas{display:block}#mini{width:100%}
+#road{left:var(--l);top:calc(19px + clamp(100px,26vmin,150px));padding:5px 9px;font-size:12px;pointer-events:none}
+#bar{top:14px;right:var(--r);display:flex;gap:6px;align-items:center}#bar button{min-width:44px;height:44px}#stats{font-size:12px;line-height:1.4;text-align:right;padding:5px 10px}
+#notice{top:68px;right:var(--r);max-width:min(48vw,310px);font-size:13px;line-height:1.5;color:#fff3ce;pointer-events:none}
+#zone{left:0;bottom:0;width:46%;height:46%}#pad,#knob{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid #fff7;border-radius:50%;background:#0a172e55;width:clamp(95px,24vmin,146px);aspect-ratio:1;pointer-events:none}
+#pad{left:43%;top:56%}#knob{width:44%;background:#73ffe4ad}
+#ops{bottom:var(--b);right:var(--r);display:flex;align-items:flex-end;flex-direction:column;gap:8px;pointer-events:none}#ops button{pointer-events:auto;min-height:46px;min-width:64px}
+#ops div{display:flex;gap:7px}#use{background:#ffe69b;color:#26233b}#brake{background:#932f4cc9}#switch{background:#0e6564db}
+#panel{inset:0;background:#101427f5;display:flex;align-items:center;justify-content:center;gap:12px;padding:14px;z-index:5}
+#big{width:min(90vw,92vh,740px);height:auto;border:1px solid #5bdcc0;border-radius:15px}
+aside{max-width:270px;display:grid;gap:8px;grid-template-columns:1fr 1fr}aside>*{text-align:center}strong,small{grid-column:1/-1}strong{color:#7af8df;font-size:18px}small{line-height:1.6}#back{background:#13746c}
+@media(orientation:portrait){#panel{flex-direction:column}#big{width:min(92vw,55vh)}aside{max-width:92vw}}
+@media(max-height:390px){#ops{gap:4px}#ops button{min-height:40px;padding:6px}#notice{top:63px;padding:6px}aside{gap:4px}aside button,aside a{padding:7px}#big{width:min(52vw,90vh)}}
+</style>
+<button id="map" aria-label="打開地圖"><canvas width="320" height="320" id="mini"></canvas></button>
+<div id="road" class="glass">信義區</div>
+<div id="bar"><div id="stats" class="glass">信義漫遊</div><button id="sound">音效</button><button id="menu">Ⅱ</button></div>
+<div id="notice" class="glass">正在載入信義區…</div>
+<div id="zone"><div id="pad"><div id="knob"></div></div></div>
+<div id="ops"><button id="use" hidden></button><button id="switch">下車</button><div><button id="boost">氮氣</button><button id="brake">煞車</button></div></div>
+<div id="panel" hidden><canvas id="big" width="960" height="960"></canvas><aside>
+<strong>信義區｜城市漫遊</strong><small>點地圖設目的地 · 黃點可接客<br>青色步道限步行 · 縮尺創作地圖</small>
+<button id="back">繼續探索</button><button id="cancel">清除導航</button><button id="find">找車</button><button id="rescue">回到路口</button><button id="sky">切換夜景</button><a href="bay.html">舊版灣城</a></aside></div>
+<script src="xinyi.js?v=2"></script></html>
