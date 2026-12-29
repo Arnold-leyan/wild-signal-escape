@@ -21,7 +21,7 @@ h1{font:italic 1000 clamp(45px,min(8vw,11vh),88px)/1.12 system-ui;letter-spacing
 #map{left:var(--pad);top:88px;width:clamp(96px,23vw,170px);border-radius:16px;border:1px solid #ffffff55}
 #pause{right:var(--pad-r);top:14px;font-size:18px;padding:8px 14px}
 #dash{right:var(--pad-r);top:68px;text-align:right;font:italic 800 11px system-ui;color:#ccd0df}
-#speed{font-size:29px;color:white;font-variant-numeric:tabular-nums}#tank{width:80px;height:5px;background:#505663;margin:5px 0 3px;border-radius:8px;overflow:hidden}#fuel{background:var(--a);height:100%;transform-origin:left}
+#speed{font-size:29px;color:white;font-variant-numeric:tabular-nums}#tank{width:80px;max-width:100%;height:5px;background:#505663;margin:5px 0 3px;border-radius:8px;overflow:hidden}#fuel{background:var(--a);height:100%;transform-origin:left}
 #nav,#toast{left:50%;transform:translateX(-50%);white-space:nowrap}#nav{top:14px;color:var(--b);display:flex;gap:8px;align-items:center;font-size:14px}#arrow{font-size:23px;line-height:1}
 #toast{bottom:30%;font-size:15px;color:var(--a)}#toast:empty{display:none}
 #controls>div{bottom:var(--bottom);display:flex;gap:6px;align-items:end}#controls button{padding:0;width:clamp(44px,14.5vw,86px);height:var(--control-h);border-radius:21px;font-size:17px;background:#0f142bae;border-color:#fff7}
@@ -74,5 +74,5 @@ h1{font:italic 1000 clamp(45px,min(8vw,11vh),88px)/1.12 system-ui;letter-spacing
 <button hidden id="course"></button><div id="brief">灣城車手</div><div id="desc">正在準備街景…</div><div id="best"></div>
 <div class="actions"><button id="again" hidden>再接單</button><button id="start" disabled>準備中</button><button id="restart" hidden>重開</button><button id="home" hidden>選關</button></div>
 <div class="opts"><button id="paint">車漆</button><button id="sound">音效：開</button><button id="view">追車鏡頭</button><button id="quality">自動畫質</button></div></div>
-<button id="layout"></button> <div id="tips"></div></section></div>
-<script src="drive.js?v=bay11stamp" onerror="document.getElementById('desc').textContent='載入失敗，請重新整理。'"></script></body></html>
+<button id="layout"></button> <button hidden id="assist" style="padding:3px 8px;min-height:28px;font-size:12px;color:#90ffdc"></button> <div id="tips"></div></section></div>
+<script src="drive.js?v=bay12porch" onerror="document.getElementById('desc').textContent='載入失敗，請重新整理。'"></script></body></html>
