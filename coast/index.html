@@ -19,14 +19,19 @@ button:active,.held{background:#168c87}#map,#zone,#ops,#bar,#notice,#panel,#road
 aside{max-width:270px;display:grid;gap:8px;grid-template-columns:1fr 1fr}aside>*{text-align:center}strong,small{grid-column:1/-1}strong{color:#7af8df;font-size:18px}small{line-height:1.6}#back{background:#13746c}
 @media(orientation:portrait){#panel{flex-direction:column}#big{width:min(92vw,55vh)}aside{max-width:92vw}}
 @media(max-height:390px){#ops{gap:4px}#ops button{min-height:40px;padding:6px}#notice{top:63px;padding:6px}aside{gap:4px}aside button,aside a{padding:7px}#big{width:min(52vw,90vh)}}
+aside{max-height:46vh;overflow-y:auto}@media(orientation:landscape){aside{max-height:94vh}}@media(orientation:portrait) and (max-height:640px){#big{width:min(85vw,47vh)}aside{gap:4px}aside button,aside a{padding:6px}}
+.photo #map,.photo #road,.photo #notice,.photo #bar,.photo #switch,.photo #ops div,.photo #pad{display:none}
+#snap{display:none;background:#f4d280;color:#191f30}
+.photo #snap{display:block}
+.photo #ops{flex-direction:row}
 </style>
 <button id="map" aria-label="打開地圖"><canvas width="320" height="320" id="mini"></canvas></button>
 <div id="road" class="glass">信義區</div>
 <div id="bar"><div id="stats" class="glass">信義漫遊</div><button id="sound">音效</button><button id="menu">Ⅱ</button></div>
 <div id="notice" class="glass">正在載入信義區…</div>
 <div id="zone"><div id="pad"><div id="knob"></div></div></div>
-<div id="ops"><button id="use" hidden></button><button id="switch">下車</button><div><button id="boost">氮氣</button><button id="brake">煞車</button></div></div>
+<div id="ops"><button id="snap">存照片</button><button id="use" hidden></button><button id="switch">下車</button><div><button id="boost">氮氣</button><button id="brake">煞車</button></div></div>
 <div id="panel" hidden><canvas id="big" width="960" height="960"></canvas><aside>
 <strong id="visits">信義區｜城市漫遊</strong><small>點地圖設目的地 · 黃點可接客<br>綠字已造訪 · 青色步道限步行</small>
-<button id="back">繼續探索</button><button id="cancel">清除導航</button><button id="find">找車</button><button id="rescue">回到路口</button><button id="sky">切換夜景</button><a href="bay.html">舊版灣城</a></aside></div>
-<script src="xinyi.js?v=5"></script></html>
+<button id="back">繼續探索</button><button id="cancel">清除導航</button><button id="find">找車</button><button id="rescue">回到路口</button><button id="sky">切換夜景</button><button id="follow">停步轉向：關</button><a href="bay.html">舊版灣城</a></aside></div>
+<script src="xinyi.js?v=6"></script></html>
